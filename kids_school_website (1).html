@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sunshine Kids Academy 🌟</title>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --yellow: #FFD93D;
+      --orange: #FF6B35;
+      --pink: #FF4B8B;
+      --blue: #4B9FFF;
+      --green: #43D97C;
+      --purple: #A855F7;
+      --light: #FFF9F0;
+      --dark: #1A1A2E;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--light);
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    /* ---- ANIMATED BG BLOBS ---- */
+    .blob-bg {
+      position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+    }
+    .blob {
+      position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.18;
+      animation: blobMove 12s ease-in-out infinite alternate;
+    }
+    .blob1 { width: 500px; height: 500px; background: var(--yellow); top: -100px; left: -100px; }
+    .blob2 { width: 400px; height: 400px; background: var(--pink); top: 30%; right: -100px; animation-delay: 2s; }
+    .blob3 { width: 350px; height: 350px; background: var(--blue); bottom: -80px; left: 30%; animation-delay: 4s; }
+    .blob4 { width: 300px; height: 300px; background: var(--green); bottom: 20%; left: -80px; animation-delay: 6s; }
+
+    @keyframes blobMove {
+      0% { transform: translate(0,0) scale(1); }
+      100% { transform: translate(40px, 30px) scale(1.08); }
+    }
+
+    /* ---- NAVBAR ---- */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 999;
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 3px solid var(--yellow);
+      padding: 12px 40px;
+      display: flex; align-items: center; justify-content: space-between;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    }
+    .logo {
+      font-family: 'Baloo 2', cursive;
+      font-size: 1.8rem; font-weight: 800;
+      background: linear-gradient(135deg, var(--orange), var(--pink));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      letter-spacing: -0.5px;
+    }
+    .logo span { -webkit-text-fill-color: var(--yellow); }
+    .nav-links { display: flex; gap: 30px; list-style: none; }
+    .nav-links a {
+      text-decoration: none; font-weight: 700; font-size: 1rem;
+      color: var(--dark); transition: color 0.2s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -3px; left: 0; width: 0; height: 3px;
+      background: var(--orange); border-radius: 2px; transition: width 0.3s;
+    }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-links a:hover { color: var(--orange); }
+    .nav-btn {
+      background: linear-gradient(135deg, var(--orange), var(--pink));
+      color: #fff !important; padding: 10px 22px; border-radius: 50px;
+      font-weight: 800 !important; transition: transform 0.2s, box-shadow 0.2s !important;
+      box-shadow: 0 4px 14px rgba(255,107,53,0.35);
+    }
+    .nav-btn::after { display: none !important; }
+    .nav-btn:hover { transform: translateY(-2px) scale(1.04); box-shadow: 0 8px 22px rgba(255,107,53,0.4) !important; }
+
+    /* ---- HERO ---- */
+    .hero {
+      padding: 140px 60px 80px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 40px; min-height: 100vh; max-width: 1200px; margin: 0 auto;
+    }
+    .hero-text { flex: 1; animation: fadeSlideUp 0.8s ease both; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--yellow); color: var(--dark);
+      font-weight: 800; font-size: 0.9rem;
+      padding: 8px 18px; border-radius: 50px;
+      margin-bottom: 24px; box-shadow: 0 3px 12px rgba(255,217,61,0.4);
+    }
+    .hero h1 {
+      font-family: 'Baloo 2', cursive;
+      font-size: clamp(2.5rem, 5vw, 4.2rem);
+      font-weight: 800; line-height: 1.1;
+      margin-bottom: 20px;
+    }
+    .hero h1 .accent1 { color: var(--orange); }
+    .hero h1 .accent2 { color: var(--pink); }
+    .hero h1 .accent3 { color: var(--blue); }
+    .hero p {
+      font-size: 1.15rem; color: #555; line-height: 1.7;
+      max-width: 480px; margin-bottom: 36px;
+    }
+    .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--orange), var(--pink));
+      color: #fff; padding: 15px 32px; border-radius: 50px;
+      font-weight: 800; font-size: 1.05rem; text-decoration: none;
+      box-shadow: 0 6px 20px rgba(255,107,53,0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(255,107,53,0.4); }
+    .btn-secondary {
+      background: #fff; color: var(--dark); padding: 15px 32px; border-radius: 50px;
+      font-weight: 800; font-size: 1.05rem; text-decoration: none;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08); border: 2px solid #eee;
+      transition: transform 0.2s; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-secondary:hover { transform: translateY(-3px); }
+
+    .hero-stats {
+      display: flex; gap: 28px; margin-top: 40px; flex-wrap: wrap;
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      font-family: 'Baloo 2', cursive; font-size: 2rem; font-weight: 800; color: var(--orange);
+    }
+    .stat-label { font-size: 0.8rem; font-weight: 700; color: #888; text-transform: uppercase; letter-spacing: 1px; }
+
+    .hero-visual {
+      flex: 1; position: relative; animation: fadeSlideUp 0.9s 0.2s ease both; max-width: 520px;
+    }
+    .hero-img-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+    }
+    .hero-img-grid img {
+      width: 100%; height: 220px; object-fit: cover; border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+      transition: transform 0.3s;
+    }
+    .hero-img-grid img:hover { transform: scale(1.04) rotate(-1deg); }
+    .hero-img-grid img:nth-child(2) { margin-top: 30px; }
+    .hero-img-grid img:nth-child(3) { margin-top: -30px; }
+
+    .floating-badge {
+      position: absolute; background: #fff; border-radius: 16px;
+      padding: 12px 18px; box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+      display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 0.9rem;
+      animation: float 3s ease-in-out infinite;
+    }
+    .fb1 { top: -10px; right: -20px; animation-delay: 0s; }
+    .fb2 { bottom: 30px; left: -20px; animation-delay: 1.5s; }
+    .fb-icon { font-size: 1.6rem; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* ---- SECTION COMMON ---- */
+    section { padding: 80px 40px; }
+    .section-label {
+      font-weight: 800; font-size: 0.85rem; text-transform: uppercase;
+      letter-spacing: 2px; margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Baloo 2', cursive;
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      font-weight: 800; line-height: 1.2; margin-bottom: 16px;
+    }
+    .section-sub { color: #666; font-size: 1.05rem; max-width: 520px; line-height: 1.6; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .text-center { text-align: center; }
+    .text-center .section-sub { margin: 0 auto; }
+
+    /* ---- PROGRAMS ---- */
+    .programs-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px; margin-top: 50px;
+    }
+    .prog-card {
+      background: #fff; border-radius: 24px; padding: 30px;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.07);
+      transition: transform 0.3s, box-shadow 0.3s;
+      position: relative; overflow: hidden;
+    }
+    .prog-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 5px;
+      border-radius: 24px 24px 0 0;
+    }
+    .prog-card:nth-child(1)::before { background: linear-gradient(90deg, var(--yellow), var(--orange)); }
+    .prog-card:nth-child(2)::before { background: linear-gradient(90deg, var(--pink), var(--purple)); }
+    .prog-card:nth-child(3)::before { background: linear-gradient(90deg, var(--blue), var(--green)); }
+    .prog-card:nth-child(4)::before { background: linear-gradient(90deg, var(--green), var(--blue)); }
+    .prog-card:hover { transform: translateY(-8px); box-shadow: 0 16px 40px rgba(0,0,0,0.12); }
+    .prog-icon { font-size: 2.8rem; margin-bottom: 16px; }
+    .prog-card h3 { font-family: 'Baloo 2', cursive; font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; }
+    .prog-card p { color: #666; font-size: 0.95rem; line-height: 1.6; }
+    .prog-tag {
+      display: inline-block; margin-top: 16px; padding: 5px 14px; border-radius: 50px;
+      font-size: 0.8rem; font-weight: 700;
+    }
+    .prog-card:nth-child(1) .prog-tag { background: #FFF3CC; color: var(--orange); }
+    .prog-card:nth-child(2) .prog-tag { background: #FFE0EE; color: var(--pink); }
+    .prog-card:nth-child(3) .prog-tag { background: #E0EDFF; color: var(--blue); }
+    .prog-card:nth-child(4) .prog-tag { background: #DAFAEC; color: #16a34a; }
+
+    /* ---- GALLERY ---- */
+    .gallery-section { background: linear-gradient(135deg, #FFF3F8, #FFF9F0); }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: auto auto;
+      gap: 16px; margin-top: 50px;
+    }
+    .gallery-item {
+      border-radius: 20px; overflow: hidden;
+      position: relative; cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    }
+    .gallery-item img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.4s;
+    }
+    .gallery-item:hover img { transform: scale(1.07); }
+    .gallery-item .overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.4), transparent);
+      opacity: 0; transition: opacity 0.3s;
+      display: flex; align-items: flex-end; padding: 16px;
+      color: #fff; font-weight: 700;
+    }
+    .gallery-item:hover .overlay { opacity: 1; }
+    .gi1 { grid-column: span 2; height: 280px; }
+    .gi2 { height: 280px; }
+    .gi3 { height: 280px; }
+    .gi4 { height: 220px; }
+    .gi5 { grid-column: span 2; height: 220px; }
+    .gi6 { height: 220px; }
+
+    /* ---- TEACHERS ---- */
+    .teachers-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 28px; margin-top: 50px;
+    }
+    .teacher-card {
+      background: #fff; border-radius: 24px; overflow: hidden;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.07);
+      transition: transform 0.3s;
+      text-align: center;
+    }
+    .teacher-card:hover { transform: translateY(-8px); }
+    .teacher-img {
+      width: 100%; height: 220px; object-fit: cover; object-position: top;
+    }
+    .teacher-info { padding: 20px; }
+    .teacher-info h3 { font-family: 'Baloo 2', cursive; font-size: 1.15rem; font-weight: 700; }
+    .teacher-role {
+      font-size: 0.85rem; font-weight: 700; margin: 6px 0 12px;
+      padding: 4px 12px; border-radius: 50px; display: inline-block;
+    }
+    .r1 { background: #FFF3CC; color: var(--orange); }
+    .r2 { background: #E0EDFF; color: var(--blue); }
+    .r3 { background: #DAFAEC; color: #16a34a; }
+    .r4 { background: #FFE0EE; color: var(--pink); }
+    .teacher-stars { color: var(--yellow); font-size: 1rem; }
+
+    /* ---- TESTIMONIALS ---- */
+    .testimonials-section { background: var(--dark); color: #fff; border-radius: 40px; margin: 0 20px; }
+    .testimonials-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px; margin-top: 50px;
+    }
+    .testi-card {
+      background: rgba(255,255,255,0.07); border-radius: 20px; padding: 28px;
+      border: 1px solid rgba(255,255,255,0.1);
+      transition: background 0.3s;
+    }
+    .testi-card:hover { background: rgba(255,255,255,0.12); }
+    .testi-quote { font-size: 2rem; color: var(--yellow); margin-bottom: 14px; }
+    .testi-card p { color: rgba(255,255,255,0.8); line-height: 1.7; font-size: 0.95rem; }
+    .testi-author { margin-top: 20px; display: flex; align-items: center; gap: 12px; }
+    .testi-avatar {
+      width: 48px; height: 48px; border-radius: 50%; object-fit: cover;
+      border: 3px solid var(--yellow);
+    }
+    .testi-name { font-weight: 700; font-size: 0.95rem; }
+    .testi-title { font-size: 0.8rem; color: rgba(255,255,255,0.5); }
+
+    /* ---- CTA ---- */
+    .cta-section {
+      background: linear-gradient(135deg, var(--orange), var(--pink));
+      border-radius: 40px; margin: 40px 20px; padding: 70px 40px;
+      text-align: center; color: #fff; position: relative; overflow: hidden;
+    }
+    .cta-section::before {
+      content: '🌟'; font-size: 200px; position: absolute; top: -40px; right: -20px;
+      opacity: 0.08; transform: rotate(20deg);
+    }
+    .cta-section h2 {
+      font-family: 'Baloo 2', cursive; font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; margin-bottom: 16px;
+    }
+    .cta-section p { font-size: 1.1rem; opacity: 0.9; margin-bottom: 36px; }
+    .cta-btns { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+    .btn-white {
+      background: #fff; color: var(--orange);
+      padding: 15px 34px; border-radius: 50px; font-weight: 800; font-size: 1.05rem;
+      text-decoration: none; box-shadow: 0 6px 24px rgba(0,0,0,0.12);
+      transition: transform 0.2s; display: inline-block;
+    }
+    .btn-white:hover { transform: translateY(-3px) scale(1.04); }
+    .btn-outline-white {
+      background: transparent; color: #fff; border: 2px solid rgba(255,255,255,0.6);
+      padding: 15px 34px; border-radius: 50px; font-weight: 800; font-size: 1.05rem;
+      text-decoration: none; transition: all 0.2s; display: inline-block;
+    }
+    .btn-outline-white:hover { background: rgba(255,255,255,0.15); transform: translateY(-3px); }
+
+    /* ---- FOOTER ---- */
+    footer {
+      background: var(--dark); color: #fff; padding: 60px 40px 30px;
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px; max-width: 1200px; margin: 0 auto 40px;
+    }
+    .footer-logo {
+      font-family: 'Baloo 2', cursive; font-size: 1.6rem; font-weight: 800;
+      margin-bottom: 14px;
+      background: linear-gradient(135deg, var(--yellow), var(--orange));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .footer-desc { color: rgba(255,255,255,0.55); font-size: 0.9rem; line-height: 1.7; }
+    footer h4 { font-weight: 800; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 16px; color: rgba(255,255,255,0.9); }
+    footer ul { list-style: none; }
+    footer ul li { margin-bottom: 10px; }
+    footer ul a { color: rgba(255,255,255,0.55); text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
+    footer ul a:hover { color: var(--yellow); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.08); padding-top: 24px;
+      text-align: center; color: rgba(255,255,255,0.35); font-size: 0.85rem;
+      max-width: 1200px; margin: 0 auto;
+    }
+    .social-links { display: flex; gap: 12px; margin-top: 20px; }
+    .social-link {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center;
+      text-decoration: none; font-size: 1rem; transition: background 0.2s;
+    }
+    .social-link:hover { background: var(--orange); }
+
+    /* ---- ANIMATIONS ---- */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ---- EMOJI STRIP ---- */
+    .emoji-strip {
+      overflow: hidden; padding: 14px 0; background: var(--yellow);
+      white-space: nowrap; border-top: 2px solid var(--orange); border-bottom: 2px solid var(--orange);
+    }
+    .emoji-track {
+      display: inline-block;
+      animation: scrollStrip 20s linear infinite;
+    }
+    .emoji-strip span { font-size: 1.5rem; margin: 0 12px; }
+    @keyframes scrollStrip {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ---- RESPONSIVE ---- */
+    @media (max-width: 900px) {
+      .hero { flex-direction: column; padding: 120px 24px 60px; text-align: center; }
+      .hero p { margin: 0 auto 30px; }
+      .hero-btns { justify-content: center; }
+      .hero-stats { justify-content: center; }
+      .hero-visual { width: 100%; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .gi1, .gi5 { grid-column: span 1; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 30px; }
+    }
+    @media (max-width: 600px) {
+      nav { padding: 12px 20px; }
+      .nav-links { display: none; }
+      section { padding: 60px 20px; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Animated background -->
+<div class="blob-bg">
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
+  <div class="blob blob3"></div>
+  <div class="blob blob4"></div>
+</div>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="logo">Sunshine<span>★</span>Kids</div>
+  <ul class="nav-links">
+    <li><a href="#programs">Programs</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#teachers">Teachers</a></li>
+    <li><a href="#contact" class="nav-btn">Enroll Now 🚀</a></li>
+  </ul>
+</nav>
+
+<!-- EMOJI STRIP (top) -->
+<div class="emoji-strip" style="margin-top:70px;">
+  <div class="emoji-track">
+    <span>📚</span><span>🎨</span><span>🏆</span><span>🎵</span><span>⚽</span><span>🔬</span><span>🌍</span><span>🎭</span><span>🌟</span><span>🎯</span><span>✏️</span><span>🧪</span><span>📐</span><span>🎉</span><span>🎓</span><span>🌈</span>
+    <span>📚</span><span>🎨</span><span>🏆</span><span>🎵</span><span>⚽</span><span>🔬</span><span>🌍</span><span>🎭</span><span>🌟</span><span>🎯</span><span>✏️</span><span>🧪</span><span>📐</span><span>🎉</span><span>🎓</span><span>🌈</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero container">
+  <div class="hero-text">
+    <div class="hero-badge">🌟 Ranked #1 Kids Academy 2024</div>
+    <h1>
+      Where <span class="accent1">Little Minds</span><br>
+      Grow into <span class="accent2">Big</span><br>
+      <span class="accent3">Dreamers!</span> 🚀
+    </h1>
+    <p>A place of wonder, creativity, and joy — where every child's unique spark is celebrated and nurtured to shine bright.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">🎓 Enroll Today</a>
+      <a href="#gallery" class="btn-secondary">📸 See Our School</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">500+</div>
+        <div class="stat-label">Happy Students</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">30+</div>
+        <div class="stat-label">Expert Teachers</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">15+</div>
+        <div class="stat-label">Programs</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">12yr</div>
+        <div class="stat-label">Of Excellence</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="floating-badge fb1">
+      <span class="fb-icon">🏆</span>
+      <div>
+        <div style="font-size:0.8rem;color:#999">Award</div>
+        <div>Best School 2024</div>
+      </div>
+    </div>
+    <div class="hero-img-grid">
+      <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=400&q=80" alt="Kids learning"/>
+      <img src="https://images.unsplash.com/photo-1588072432836-e10032774350?w=400&q=80" alt="Happy students"/>
+      <img src="https://images.unsplash.com/photo-1571260899304-425eee4c7efc?w=400&q=80" alt="Classroom fun"/>
+      <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=400&q=80" alt="Kids playing"/>
+    </div>
+    <div class="floating-badge fb2">
+      <span class="fb-icon">❤️</span>
+      <div>
+        <div style="font-size:0.8rem;color:#999">Rating</div>
+        <div>4.9 / 5 Stars</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROGRAMS -->
+<section id="programs">
+  <div class="container">
+    <div class="text-center reveal">
+      <div class="section-label" style="color:var(--orange)">Our Programs</div>
+      <h2 class="section-title">Learning Through <span style="color:var(--pink)">Play & Discovery</span></h2>
+      <p class="section-sub">Every program is designed to nurture curiosity, build confidence, and create lifelong learners.</p>
+    </div>
+    <div class="programs-grid">
+      <div class="prog-card reveal">
+        <div class="prog-icon">🎨</div>
+        <h3>Creative Arts</h3>
+        <p>Painting, drawing, crafts, and more — children express themselves through the language of art.</p>
+        <div class="prog-tag">Ages 3–6</div>
+      </div>
+      <div class="prog-card reveal">
+        <div class="prog-icon">🔬</div>
+        <h3>Science Explorers</h3>
+        <p>Fun experiments and hands-on activities that spark scientific thinking from an early age.</p>
+        <div class="prog-tag">Ages 5–8</div>
+      </div>
+      <div class="prog-card reveal">
+        <div class="prog-icon">📖</div>
+        <h3>Literacy & Language</h3>
+        <p>Reading circles, storytelling, and phonics — building strong foundations for lifelong literacy.</p>
+        <div class="prog-tag">Ages 4–7</div>
+      </div>
+      <div class="prog-card reveal">
+        <div class="prog-icon">⚽</div>
+        <h3>Sports & Movement</h3>
+        <p>Physical education and team sports that build healthy habits and social skills.</p>
+        <div class="prog-tag">Ages 4–10</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="gallery-section">
+  <div class="container">
+    <div class="text-center reveal">
+      <div class="section-label" style="color:var(--pink)">School Life</div>
+      <h2 class="section-title">A Day Full of <span style="color:var(--blue)">Wonder!</span></h2>
+      <p class="section-sub">Every day is a new adventure filled with learning, laughter, and lasting friendships.</p>
+    </div>
+    <div class="gallery-grid reveal">
+      <div class="gallery-item gi1">
+        <img src="https://images.unsplash.com/photo-1544717305-2782549b5136?w=700&q=80" alt="Kids in class"/>
+        <div class="overlay">Classroom Fun</div>
+      </div>
+      <div class="gallery-item gi2">
+        <img src="https://images.unsplash.com/photo-1587691592099-24045742c181?w=400&q=80" alt="Art class"/>
+        <div class="overlay">Art Time</div>
+      </div>
+      <div class="gallery-item gi3">
+        <img src="https://images.unsplash.com/photo-1560785496-3c9d27877182?w=400&q=80" alt="Reading time"/>
+        <div class="overlay">Story Hour</div>
+      </div>
+      <div class="gallery-item gi4">
+        <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?w=400&q=80" alt="Science"/>
+        <div class="overlay">Science Lab</div>
+      </div>
+      <div class="gallery-item gi5">
+        <img src="image.png" alt="Kids playing"/>
+        <div class="overlay">Outdoor Play</div>
+      </div>
+      <div class="gallery-item gi6">
+        <img src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?w=400&q=80" alt="Music class"/>
+        <div class="overlay">Music & Dance</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEACHERS -->
+<section id="teachers">
+  <div class="container">
+    <div class="text-center reveal">
+      <div class="section-label" style="color:var(--green)">Our Team</div>
+      <h2 class="section-title">Meet Our <span style="color:var(--purple)">Amazing Teachers</span></h2>
+      <p class="section-sub">Caring, qualified, and passionate — our educators are dedicated to every child's success.</p>
+    </div>
+    <div class="teachers-grid">
+      <div class="teacher-card reveal">
+        <img class="teacher-img" src="https://images.unsplash.com/photo-1607453998774-d533f65dac99?w=300&q=80" alt="Teacher"/>
+        <div class="teacher-info">
+          <h3>Ms. Sarah Johnson</h3>
+          <div class="teacher-role r1">Creative Arts</div>
+          <div class="teacher-stars">★★★★★</div>
+        </div>
+      </div>
+      <div class="teacher-card reveal">
+        <img class="teacher-img" src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=300&q=80" alt="Teacher"/>
+        <div class="teacher-info">
+          <h3>Mr. David Kim</h3>
+          <div class="teacher-role r2">Science & STEM</div>
+          <div class="teacher-stars">★★★★★</div>
+        </div>
+      </div>
+      <div class="teacher-card reveal">
+        <img class="teacher-img" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=300&q=80" alt="Teacher"/>
+        <div class="teacher-info">
+          <h3>Ms. Priya Patel</h3>
+          <div class="teacher-role r3">Language & Literacy</div>
+          <div class="teacher-stars">★★★★★</div>
+        </div>
+      </div>
+      <div class="teacher-card reveal">
+        <img class="teacher-img" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&q=80" alt="Teacher"/>
+        <div class="teacher-info">
+          <h3>Coach Marcus Lee</h3>
+          <div class="teacher-role r4">Sports & PE</div>
+          <div class="teacher-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section style="padding: 40px;">
+  <div class="testimonials-section container" style="padding:70px 50px;" id="contact">
+    <div class="text-center reveal">
+      <div class="section-label" style="color:var(--yellow)">Parent Reviews</div>
+      <h2 class="section-title" style="color:#fff">What <span style="color:var(--yellow)">Families</span> Say</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testi-card reveal">
+        <div class="testi-quote">"</div>
+        <p>My daughter loves going to school every single day! She's made amazing friends and is growing so much. The teachers truly care about each child.</p>
+        <div class="testi-author">
+          <img class="testi-avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" alt="Parent"/>
+          <div>
+            <div class="testi-name">Anitha Rajesh</div>
+            <div class="testi-title">Mother of 2 • Year 3 Parent</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-quote">"</div>
+        <p>Sunshine Kids Academy transformed our shy boy into a confident, curious learner. The science program especially ignited his passion for discovery!</p>
+        <div class="testi-author">
+          <img class="testi-avatar" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100&q=80" alt="Parent"/>
+          <div>
+            <div class="testi-name">Rajan Kumar</div>
+            <div class="testi-title">Father • Year 4 Parent</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-quote">"</div>
+        <p>The blend of academics and creative play is perfect. Our twins have flourished here — emotionally, socially, and academically. Best decision ever!</p>
+        <div class="testi-author">
+          <img class="testi-avatar" src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=100&q=80" alt="Parent"/>
+          <div>
+            <div class="testi-name">Lakshmi Suresh</div>
+            <div class="testi-title">Mother of twins • Year 2 Parent</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section container reveal">
+  <h2>Ready to Begin the Adventure? 🎒</h2>
+  <p>Limited seats available for the 2025–26 academic year. Secure your child's spot today!</p>
+  <div class="cta-btns">
+    <a href="#" class="btn-white">📋 Apply Now</a>
+    <a href="#" class="btn-outline-white">📞 Schedule a Visit</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">☀️ Sunshine Kids Academy</div>
+      <p class="footer-desc">Nurturing curious minds and kind hearts since 2012. Every child is a star waiting to shine.</p>
+      <div class="social-links">
+        <a class="social-link" href="#">📘</a>
+        <a class="social-link" href="#">📸</a>
+        <a class="social-link" href="#">🐦</a>
+        <a class="social-link" href="#">▶️</a>
+      </div>
+    </div>
+    <div>
+      <h4>Programs</h4>
+      <ul>
+        <li><a href="#">Creative Arts</a></li>
+        <li><a href="#">Science Explorers</a></li>
+        <li><a href="#">Literacy & Language</a></li>
+        <li><a href="#">Sports & PE</a></li>
+        <li><a href="#">Music & Dance</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>School</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Our Team</a></li>
+        <li><a href="#">Gallery</a></li>
+        <li><a href="#">Events</a></li>
+        <li><a href="#">News</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#">📍 123 Sunshine Lane, Madurai</a></li>
+        <li><a href="#">📞 +91 98765 43210</a></li>
+        <li><a href="#">✉️ hello@sunshinekids.in</a></li>
+        <li><a href="#">🕐 Mon–Fri: 8am – 4pm</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2025 Sunshine Kids Academy. Made with ❤️ for little dreamers everywhere.
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Stagger prog cards
+  document.querySelectorAll('.prog-card, .teacher-card, .testi-card').forEach((el, i) => {
+    el.style.transitionDelay = (i * 0.1) + 's';
+  });
+</script>
+</body>
+</html>
